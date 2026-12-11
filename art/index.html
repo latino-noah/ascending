@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Naam Achternaam — Portfolio</title>
+  <meta name="description" content="Portfolio van Naam Achternaam: beeldend werk in zwart-wit.">
+  <link rel="preload" as="image" href="images/ascending-2560.jpg"
+        imagesrcset="images/ascending.jpg 1280w, images/ascending-2560.jpg 2560w" imagesizes="100vw">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --zwart: #0a0a0a;
+      --wit: #f4f4f2;
+      --grijs: #9a9a96;
+      --tekst: #c9c9c5;
+      --lijn: rgba(255, 255, 255, .14);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Inter", system-ui, sans-serif;
+      --rand: clamp(1.25rem, 4vw, 3rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--zwart);
+      color: var(--wit);
+      font-family: var(--sans);
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    :focus-visible { outline: 1px solid var(--wit); outline-offset: 4px; }
+
+    .skip {
+      position: absolute; left: -999px; top: 1rem; z-index: 100;
+      background: var(--wit); color: var(--zwart); padding: .5rem 1rem;
+    }
+    .skip:focus { left: 1rem; }
+
+    /* Header */
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem var(--rand);
+      mix-blend-mode: difference;
+    }
+    .logo {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      text-decoration: none;
+    }
+    .site-nav { display: flex; gap: clamp(1rem, 3vw, 2.25rem); }
+    .site-nav a { font-size: .875rem; text-decoration: none; opacity: .85; transition: opacity .2s; }
+    .site-nav a:hover, .site-nav a:focus-visible { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .hero__beeld { position: absolute; inset: 0; z-index: -2; }
+    .hero__beeld img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 50%;
+      filter: grayscale(1);
+      animation: adem 40s ease-in-out infinite alternate;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(to top, rgba(10,10,10,.85) 0%, rgba(10,10,10,.35) 18%, rgba(10,10,10,0) 38%),
+        linear-gradient(to bottom, rgba(10,10,10,.3) 0%, rgba(10,10,10,0) 12%);
+    }
+    @keyframes adem { from { transform: scale(1); } to { transform: scale(1.03); } }
+    .hero__inhoud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1.5rem 3rem;
+      padding: 0 var(--rand) clamp(2.5rem, 7vh, 4.5rem);
+    }
+    .hero h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.75rem, 8vw, 6.5rem);
+      line-height: .95;
+      letter-spacing: -.02em;
+    }
+    .hero p { margin: 0; max-width: 24rem; color: #d6d6d2; }
+    .hero h1, .hero p { text-shadow: 0 2px 24px rgba(0,0,0,.6); }
+    .hero__credit {
+      position: absolute;
+      top: 50%;
+      right: var(--rand);
+      transform: translateY(-50%) rotate(90deg);
+      transform-origin: right center;
+      font-size: .75rem;
+      color: rgba(255,255,255,.55);
+      white-space: nowrap;
+    }
+
+    /* Secties */
+    section { padding: clamp(5rem, 12vw, 9rem) var(--rand); }
+    .container { max-width: 76rem; margin: 0 auto; }
+    .sectie-kop {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding-bottom: 1.5rem;
+      margin-bottom: 3rem;
+      border-bottom: 1px solid var(--lijn);
+    }
+    h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.25rem, 5vw, 3.75rem);
+      line-height: 1.05;
+    }
+    .sectie-kop span { color: var(--grijs); font-size: .9375rem; }
+
+    /* Werk */
+    .werken {
+      display: grid;
+      gap: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 3vw, 2.5rem);
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 860px) {
+      .werken { grid-template-columns: repeat(12, 1fr); }
+      .werk { grid-column: span 6; }
+      .werk--breed { grid-column: 1 / -1; }
+      .werk--links { grid-column: 1 / span 7; }
+      .werk--rechts { grid-column: 8 / span 5; margin-top: 8rem; }
+    }
+    .werk { margin: 0; }
+    .werk button {
+      all: unset;
+      display: block;
+      width: 100%;
+      cursor: zoom-in;
+    }
+    .werk__beeld {
+      overflow: hidden;
+      background: #141414;
+      aspect-ratio: var(--ratio, 4 / 3);
+    }
+    .werk__beeld img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: var(--pos, 50% 50%);
+      filter: grayscale(1);
+      transition: transform 1.2s cubic-bezier(.2,.7,.2,1), opacity .4s;
+    }
+    .werk button:hover img, .werk button:focus-visible img { transform: scale(1.04); }
+    .werk button:focus-visible .werk__beeld { outline: 1px solid var(--wit); outline-offset: 6px; }
+    .werk figcaption {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .werk h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 1.75rem;
+      line-height: 1.2;
+    }
+    .werk h3 em { color: var(--grijs); }
+    .werk p { margin: .25rem 0 0; color: var(--tekst); font-size: .9375rem; }
+    .werk .jaar { color: var(--grijs); font-size: .9375rem; white-space: nowrap; padding-top: .35rem; }
+
+    /* Over */
+    .over {
+      display: grid;
+      gap: 2.5rem;
+    }
+    @media (min-width: 860px) { .over { grid-template-columns: 5fr 7fr; gap: 5rem; } }
+    .over .lead {
+      margin: 0 0 2rem;
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 2.4vw, 2rem);
+      line-height: 1.35;
+    }
+    .over p { color: var(--tekst); margin: 0 0 1.25rem; }
+    .cv { margin: 2.5rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--lijn); }
+    .cv li {
+      display: grid;
+      grid-template-columns: 5rem 1fr;
+      gap: 1rem;
+      padding: .9rem 0;
+      border-bottom: 1px solid var(--lijn);
+      font-size: .9375rem;
+    }
+    .cv span { color: var(--grijs); }
+
+    /* Contact */
+    .contact { text-align: center; border-top: 1px solid var(--lijn); }
+    .contact p { color: var(--tekst); margin: 0 auto 2.5rem; max-width: 30rem; }
+    .contact__mail {
+      display: inline-block;
+      font-family: var(--serif);
+      font-size: clamp(2rem, 6vw, 4.5rem);
+      line-height: 1.1;
+      text-decoration: none;
+      border-bottom: 1px solid var(--lijn);
+      transition: border-color .3s;
+      word-break: break-word;
+    }
+    .contact__mail:hover, .contact__mail:focus-visible { border-color: var(--wit); }
+    .socials { display: flex; justify-content: center; gap: 2rem; margin-top: 2.5rem; font-size: .9375rem; }
+    .socials a { color: var(--grijs); text-decoration: none; }
+    .socials a:hover, .socials a:focus-visible { color: var(--wit); }
+
+    footer {
+      padding: 2rem var(--rand);
+      border-top: 1px solid var(--lijn);
+      font-size: .8125rem;
+      color: var(--grijs);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      width: 100vw;
+      height: 100dvh;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: var(--rand);
+      border: 0;
+      background: rgba(5,5,5,.96);
+      color: var(--wit);
+    }
+    .lightbox[open] { display: grid; grid-template-rows: 1fr auto; gap: 1rem; animation: in .3s ease; }
+    .lightbox::backdrop { background: transparent; }
+    @keyframes in { from { opacity: 0; } }
+    .lightbox img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: grayscale(1);
+      min-height: 0;
+    }
+    .lightbox__onder { display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: .9375rem; }
+    .lightbox__titel { font-family: var(--serif); font-size: 1.5rem; }
+    .lightbox__titel span { color: var(--grijs); font-family: var(--sans); font-size: .9375rem; margin-left: .75rem; }
+    .lightbox__knoppen { display: flex; gap: .5rem; }
+    .lightbox button {
+      background: none;
+      border: 1px solid var(--lijn);
+      color: var(--wit);
+      font: inherit;
+      padding: .5rem 1rem;
+      cursor: pointer;
+    }
+    .lightbox button:hover { border-color: var(--wit); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero__beeld img { animation: none; }
+      .werk__beeld img { transition: none; }
+      .lightbox[open] { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#werk">Naar het werk</a>
+
+  <header class="site-header">
+    <a class="logo" href="#top">Naam Achternaam</a>
+    <nav class="site-nav" aria-label="Hoofdmenu">
+      <a href="#werk">Werk</a>
+      <a href="#over">Over</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-titel" style="padding:0">
+      <div class="hero__beeld">
+        <img
+          src="images/ascending-2560.jpg"
+          srcset="images/ascending.jpg 1280w, images/ascending-2560.jpg 2560w"
+          sizes="100vw"
+          width="2560" height="1440"
+          alt="Ascending: een gloeiend wit silhouet van een persoon dat achterover hangend opstijgt in een lichtbundel tegen een zwarte achtergrond."
+          fetchpriority="high">
+      </div>
+      <div class="hero__inhoud">
+        <h1 id="hero-titel">Noah<br>Julian da Conceicao</h1>
+        <p>Beeldend kunstenaar. Werkt met licht, donker en wat daartussen zit.</p>
+      </div>
+      <span class="hero__credit" aria-hidden="true">Ascending, 2026</span>
+    </section>
+
+    <section id="werk" aria-labelledby="werk-titel">
+      <div class="container">
+        <div class="sectie-kop">
+          <h2 id="werk-titel">Werk</h2>
+          <span>Selectie 2025–2026</span>
+        </div>
+
+        <div class="werken">
+          <!--
+            NIEUW WERK TOEVOEGEN: kopieer een <figure class="werk"> blok.
+            - data-groot = afbeelding die in de lightbox opent
+            - --ratio = verhouding van de uitsnede, --pos = welk deel zichtbaar is
+            - klassen: werk--breed (volle breedte), werk--links / werk--rechts (asymmetrisch paar)
+          -->
+
+          <figure class="werk werk--breed">
+            <button type="button" data-groot="images/ascending-2560.jpg" aria-label="Bekijk Ascending groot">
+              <div class="werk__beeld" style="--ratio:16/9">
+                <img src="images/ascending-2560.jpg"
+                     srcset="images/ascending.jpg 1280w, images/ascending-2560.jpg 2560w"
+                     sizes="(min-width: 1260px) 76rem, 100vw"
+                     width="2560" height="1440" loading="lazy"
+                     alt="Een gloeiend wit silhouet stijgt achterover hangend op in een schuine lichtbundel.">
+              </div>
+            </button>
+            <figcaption>
+              <div>
+                <h3>Ascending</h3>
+                <p>Digitaal beeld</p>
+              </div>
+              <span class="jaar">2026</span>
+            </figcaption>
+          </figure>
+
+          <figure class="werk werk--links">
+            <button type="button" data-groot="images/starry-night-bw.jpg" aria-label="Bekijk Studie naar De Sterrennacht groot">
+              <div class="werk__beeld" style="--ratio:5/4">
+                <img src="images/starry-night-bw-1280.jpg"
+                     srcset="images/starry-night-bw-1280.jpg 1280w, images/starry-night-bw.jpg 2560w"
+                     sizes="(min-width: 860px) 55vw, 100vw"
+                     width="2560" height="2027" loading="lazy"
+                     alt="De Sterrennacht van Van Gogh in grijswaarden: kolkende lucht, sterren en een donkere cipres.">
+              </div>
+            </button>
+            <figcaption>
+              <div>
+                <h3>Studie <em>naar Van Gogh</em></h3>
+                <p>De Sterrennacht (1889) in grijswaarden</p>
+              </div>
+              <span class="jaar">2026</span>
+            </figcaption>
+          </figure>
+
+          <figure class="werk werk--rechts">
+            <button type="button" data-groot="images/starry-night-bw.jpg" aria-label="Bekijk detail van de werveling groot">
+              <div class="werk__beeld" style="--ratio:4/5;--pos:52% 32%">
+                <img src="images/starry-night-bw-1280.jpg" width="1280" height="1014" loading="lazy"
+                     style="transform-origin:52% 32%;scale:2.2"
+                     alt="Detail van de grote spiraal in de lucht van De Sterrennacht, in zwart-wit.">
+              </div>
+            </button>
+            <figcaption>
+              <div>
+                <h3>De werveling</h3>
+                <p>Detail uit de studie</p>
+              </div>
+              <span class="jaar">2026</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="over" aria-labelledby="over-titel">
+      <div class="container over">
+        <div>
+          <h2 id="over-titel">Over</h2>
+        </div>
+        <div>
+          <p class="lead">Ik maak beelden waarin licht de hoofdrol speelt, en kleur bewust ontbreekt.</p>
+          <p>Hier komt een korte introductie over jou: waar je vandaan komt, waar je mee werkt en wat je drijft. Twee of drie zinnen zijn genoeg.</p>
+          <p>Een tweede alinea kan over je werkwijze gaan, of over waar je nu aan werkt.</p>
+          <ul class="cv">
+            <li><span>2026</span>Ascending, digitaal beeld</li>
+            <li><span>2026</span>Studie naar De Sterrennacht</li>
+            <li><span>20XX</span>Opleiding of tentoonstelling</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-titel">
+      <div class="container">
+        <h2 id="contact-titel" style="margin-bottom:1.25rem">Contact</h2>
+        <p>Voor opdrachten, samenwerkingen of de aankoop van een werk.</p>
+        <a class="contact__mail" href="mailto:hallo@jouwdomein.nl">hallo@jouwdomein.nl</a>
+        <div class="socials">
+          <a href="https://instagram.com/" rel="noopener">Instagram</a>
+          <a href="https://behance.net/" rel="noopener">Behance</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Naam Achternaam</span>
+    <span>De Sterrennacht: Vincent van Gogh, 1889. Publiek domein, via Wikimedia Commons.</span>
+  </footer>
+
+  <dialog class="lightbox" aria-label="Werk vergroot">
+    <img src="" alt="">
+    <div class="lightbox__onder">
+      <div class="lightbox__titel"></div>
+      <div class="lightbox__knoppen">
+        <button type="button" data-stap="-1" aria-label="Vorig werk">←</button>
+        <button type="button" data-stap="1" aria-label="Volgend werk">→</button>
+        <button type="button" data-sluit>Sluiten</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      const knoppen = [...document.querySelectorAll('.werk button[data-groot]')];
+      const box = document.querySelector('.lightbox');
+      const img = box.querySelector('img');
+      const titel = box.querySelector('.lightbox__titel');
+      let huidig = 0;
+
+      const toon = (i) => {
+        huidig = (i + knoppen.length) % knoppen.length;
+        const knop = knoppen[huidig];
+        const fig = knop.closest('.werk');
+        img.src = knop.dataset.groot;
+        img.alt = knop.querySelector('img').alt;
+        titel.innerHTML = '';
+        titel.append(fig.querySelector('h3').textContent);
+        const jaar = document.createElement('span');
+        jaar.textContent = fig.querySelector('.jaar').textContent;
+        titel.append(jaar);
+      };
+
+      knoppen.forEach((knop, i) => knop.addEventListener('click', () => {
+        toon(i);
+        box.showModal();
+      }));
+
+      box.addEventListener('click', (e) => {
+        if (e.target.closest('[data-sluit]') || e.target === box) box.close();
+        const stap = e.target.closest('[data-stap]');
+        if (stap) toon(huidig + Number(stap.dataset.stap));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!box.open) return;
+        if (e.key === 'ArrowRight') toon(huidig + 1);
+        if (e.key === 'ArrowLeft') toon(huidig - 1);
+      });
+
+      box.addEventListener('close', () => knoppen[huidig].focus());
+    })();
+  </script>
+</body>
+</html>
